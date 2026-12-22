@@ -1,0 +1,13 @@
+**/.lake/
+**/__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+/build-logs/
+*.aux
+*.fls
+*.log
+*.out
+*.synctex.gz
+.DS_Store
+Thumbs.db

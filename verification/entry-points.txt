@@ -1,0 +1,54 @@
+PlanarPatterns.conjecture_one (P : Finset ℂ) (m : ℕ) (hm : 3 ≤ m) (hs : 3 ≤ P.card) (hc : PlanarPatterns.Cap P m)
+  (ε : ℝ) (he : 0 < ε) : ∃ n₀, ∀ n ≥ n₀, ∃ C, PlanarPatterns.Realizes P m n C ∧ ↑n ^ (2 - ε) ≤ ↑C.card
+'PlanarPatterns.conjecture_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PlanarPatterns.normalized_rate {P : Finset ℂ} {m : ℕ} (hsize : 2 ≤ P.card) (hm : 3 ≤ m) (hp : PlanarPatterns.Cap P m) :
+  ∃ Q,
+    PlanarPatterns.Direct P Q ∧
+      0 ∈ Q ∧
+        1 ∈ Q ∧
+          PlanarPatterns.Cap Q m ∧
+            (∀ (R : Finset ℂ), PlanarPatterns.Direct Q R → PlanarPatterns.Direct P R) ∧
+              ∃ t,
+                Algebra.trdeg ℚ ↥(PlanarPatterns.coordinateField Q) = ↑t ∧
+                  ∃ K,
+                    0 < K ∧
+                      ∃ n₀,
+                        ∀ n ≥ n₀,
+                          ∃ C,
+                            PlanarPatterns.Realizes P m n C ∧
+                              ↑n ^ 2 * Real.exp (-K * Real.log ↑n ^ ((↑t + 1) / (↑t + 2))) ≤ ↑C.card
+'PlanarPatterns.normalized_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PlanarPatterns.trdeg_rate {P Q : Finset ℂ} {m : ℕ} (h0 : 0 ∈ Q) (h1 : 1 ∈ Q) (hm : 3 ≤ m) (hp : PlanarPatterns.Cap Q m)
+  (hn : ∀ (R : Finset ℂ), PlanarPatterns.Direct Q R → PlanarPatterns.Direct P R) :
+  ∃ t,
+    Algebra.trdeg ℚ ↥(PlanarPatterns.coordinateField Q) = ↑t ∧
+      ∃ K,
+        0 < K ∧
+          ∃ n₀,
+            ∀ n ≥ n₀,
+              ∃ C,
+                PlanarPatterns.Realizes P m n C ∧ ↑n ^ 2 * Real.exp (-K * Real.log ↑n ^ ((↑t + 1) / (↑t + 2))) ≤ ↑C.card
+'PlanarPatterns.trdeg_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PlanarPatterns.finite_basis {S : Set ℝ} (hs : S.Finite) :
+  let K := IntermediateField.adjoin ℚ S;
+  ∃ t z, IsTranscendenceBasis ℚ z ∧ Algebra.trdeg ℚ ↥K = ↑t
+'PlanarPatterns.finite_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PlanarPatterns.algebraic_rate {P : Finset ℂ} {m : ℕ} (h0 : 0 ∈ P) (h1 : 1 ∈ P) (hm : 3 ≤ m)
+  (hp : PlanarPatterns.Cap P m) (halg : ∀ h ∈ P, IsAlgebraic ℚ h.re ∧ IsAlgebraic ℚ h.im) : PlanarPatterns.Rate P m 0
+'PlanarPatterns.algebraic_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PlanarPatterns.quantitative {P Q : Finset ℂ} {m t : ℕ} {z : Fin t → ℝ} (h0 : 0 ∈ Q) (h1 : 1 ∈ Q) (hm : 3 ≤ m)
+  (hp : PlanarPatterns.Cap Q m) (hn : ∀ (R : Finset ℂ), PlanarPatterns.Direct Q R → PlanarPatterns.Direct P R)
+  (hz : PlanarPatterns.Independent z)
+  (halg :
+    ∀ h ∈ Q, IsAlgebraic (↥(PlanarPatterns.baseField z)) h.re ∧ IsAlgebraic (↥(PlanarPatterns.baseField z)) h.im) :
+  ∃ K,
+    0 < K ∧
+      ∃ n₀,
+        ∀ n ≥ n₀,
+          ∃ C, PlanarPatterns.Realizes P m n C ∧ ↑n ^ 2 * Real.exp (-K * Real.log ↑n ^ ((↑t + 1) / (↑t + 2))) ≤ ↑C.card
+'PlanarPatterns.quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]

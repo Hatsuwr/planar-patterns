@@ -1,0 +1,421 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Many similar copies of a planar pattern with bounded collinearity},pdfauthor={David LaPierre},
+ pdfsubject={Discrete geometry},pdfkeywords={direct similarity, planar patterns, collinear points, general position}}
+\makeatletter
+\def\ps@articlehead{%
+ \def\@oddhead{\small\itshape Similar patterns with bounded collinearity\hfil\normalfont\small David LaPierre}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{\hfil\small\thepage\hfil}%
+ \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{articlehead}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\wh}{\widehat}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{\vspace{-1.6em}Many similar copies of a planar pattern\\with bounded collinearity}
+\author{David LaPierre\\[-1pt]
+\small ORCID \href{https://orcid.org/0009-0008-7307-922X}{0009-0008-7307-922X}}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $P$ be a fixed planar pattern of at least three points, no $m$ of
+which are collinear. For every $\varepsilon>0$ and all sufficiently
+large $n$, we construct $n$ points with no $m$ collinear that contain
+at least $n^{2-\varepsilon}$ distinct directly similar copies of $P$.
+Any two selected copies have at most one point in common.
+This proves Conjecture~1 of \'Abrego and Fern\'andez-Merchant.
+If the real and imaginary parts of the normalized pattern generate a
+field of transcendence degree $t$ over the rationals, the construction
+gives at least $n^2\exp(-C_P(\log n)^{(t+1)/(t+2)})$ copies.
+We lift pairs of endpoints to a collection of spherical slices.
+A complex-linear projection preserves the similarities, and the slice
+labels distinguish the copies even when the pattern has symmetries.
+\end{abstract}
+
+\section{Copies under a fixed collinearity restriction}
+
+Can a set with no three points on a line contain nearly quadratically
+many squares? More generally, let $P\subset\C$ be a fixed set of
+$k\ge3$ points. A \emph{direct copy} of $P$ is a subset $a+bP$,
+where $a,b\in\C$ and $b\ne0$. We count subsets once, regardless of the
+number of maps realizing them. Write $S_P(X)$ for their number in $X$,
+and $S_P(n,m)$ for the maximum over all $n$-point sets $X$ with no
+$m$ points on a real line.
+
+\'Abrego and Fern\'andez-Merchant~\cite[Theorem~7]{AF} proved that
+the exponent approaches two when the allowed number of collinear
+points tends to infinity. They asked whether the same holds with this
+number fixed~\cite[Conjecture~1]{AF}. We give an affirmative answer.
+
+\begin{theorem}\label{thm:fixed}
+Fix $m\ge3$ and a pattern $P$ with no $m$ collinear points.
+For every $\varepsilon>0$ there is $n_0(P,m,\varepsilon)$ such that
+\[
+                 S_P(n,m)\ge n^{2-\varepsilon}
+                 \qquad(n\ge n_0).
+\]
+\end{theorem}
+
+In both theorems the copies counted toward the lower bound may be
+chosen so that any two share at most one point. The construction
+achieves this directly.
+
+Two distinct points and their images determine a direct similarity,
+so the exponent cannot exceed two. For fixed $m$ the structural
+results of \'Abrego, Elekes and Fern\'andez-Merchant~\cite[Corollary~1]{AEF}
+give $S_P(n,m)=o(n^2)$. Thus the exponent and the proportion of pairs
+supporting a copy have different limiting behavior.
+
+Normalize $P$ by a direct similarity so that $0,1\in P$. This preserves
+the copy family. Put
+\[
+ K=\Q(\Re h,\Im h:h\in P),\qquad
+ t=\operatorname{trdeg}_{\Q}K .
+\]
+Changing the normalizing pair preserves $K$, since the change and
+its inverse use complex field operations on the normalized points.
+
+\begin{theorem}\label{thm:rate}
+Under the hypotheses of Theorem~\ref{thm:fixed}, for some constant
+$C_P>0$ and all sufficiently large $n$,
+\begin{equation}\label{eq:rate}
+ S_P(n,m)\ge n^2\exp\!\left(-C_P(\log n)^{(t+1)/(t+2)}\right).
+\end{equation}
+\end{theorem}
+
+For algebraic normalized coordinates the loss is
+$\exp(-O_P(\sqrt{\log n}))$. This includes the square. In the related
+problem of counting collinear tuples, Solymosi and Stojakovi\'c~\cite{SS} obtained
+the square-root logarithmic scale by constructing many $k$-point
+lines with no $k+1$ collinear. A recent refinement~\cite{AP} gives
+integer translates in this progression setting. Our aim is to allow
+every prescribed shape, including noncollinear patterns with
+transcendental coordinates. The same bound holds if the coordinates are algebraic over a field
+generated by any $t$ algebraically independent reals. Using a
+transcendence basis of the coordinate field minimizes $t$.
+
+\section{A lift that retains the two endpoints}
+
+For $p,q\in\C^d$ and $h\in P$ write
+\[
+ v_h(p,q)=(1-h)p+hq,\qquad
+ y_h(p,q)=(v_h(p,q),h)\in\C^{d+1}.
+\]
+The last coordinate distinguishes the two endpoints even when $p=q$.
+This device allows the counting argument to take place before projection.
+
+\begin{lemma}\label{lem:lift}
+Suppose $0,1\in P$, $m\ge3$ and no $m$ points of $P$ are collinear.
+Let $\mathcal B$ be a finite nonempty collection of ordered pairs
+$(p,q)$ in $\C^d\times\C^d$. Suppose that for each $h\in P$ the
+squared norm of $v_h(p,q)$ is constant on $\mathcal B$.
+Put $V_h=\{v_h(p,q):(p,q)\in\mathcal B\}$.
+There exists a planar set with no $m$ collinear points of size
+$\sum_{h\in P}|V_h|$ containing at least $|\mathcal B|$ distinct
+direct copies of $P$, any two meeting in at most one point.
+\end{lemma}
+
+\begin{proof}
+Let $Y=\bigcup_{h\in P}(V_h\times\{h\})$. At constant height a real
+line meets $Y$ in at most two points, since the slice is contained in
+a sphere. Equivalently, for $0<s<1$ one has
+\[
+ \norm{(1-s)x+sy}^2
+ =(1-s)\norm{x}^2+s\norm{y}^2-s(1-s)\norm{x-y}^2 .
+\]
+On any other real line the last coordinate is injective and traces a
+real line in $\C$. At most $m-1$ of its values lie in $P$.
+
+Choose a complex-linear functional $\pi:\C^{d+1}\to\C$ that is
+injective on $Y$ and preserves every real-noncollinear triple of $Y$.
+Here is the existence argument. For differences $v,w$ from one vertex
+of such a triple, the equation
+\[
+                \Im\bigl(\overline{\pi(v)}\,\pi(w)\bigr)=0
+\]
+is a proper real polynomial condition on the coefficients of $\pi$.
+If $v,w$ are complex-linearly independent we may send them to $1,\ii$.
+Otherwise $w=cv$ for a nonreal $c$, and any functional nonzero on $v$
+works. A pair collision also imposes a proper condition, given by
+$\abs{\pi(v)}^2=0$ for a nonzero difference $v$. The product of the
+finitely many nonzero polynomials is nonzero and cannot vanish
+everywhere over $\R$. For a functional avoiding the zero set, any
+collinear $m$-tuple of images would have a collinear preimage,
+by testing each triple through the first two points.
+
+For every pair the map
+\[
+             h\longmapsto\pi(p,0)+h\,\pi(q-p,1)
+\]
+has nonzero slope by injectivity at heights zero and one.
+If two selected copies share two distinct points, injectivity on the
+entire union recovers the same two lifted points. Their heights are
+distinct, since each copy has only one point at each height.
+The affine maps $h\mapsto v_h(p,q)$ thus agree at two inputs.
+They agree everywhere and evaluation at zero and one recovers
+the same ordered pair $(p,q)$.
+\end{proof}
+
+\section{An elementary proof of the fixed-cap conjecture}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}]
+Write $P=\{h_1,\ldots,h_k\}$. Let $A_j$ be the set of values at
+$(h_1,\ldots,h_k)$ of integer polynomials of total degree at most $j$
+with coefficients of absolute value at most $3^j$. Then
+\begin{equation}\label{eq:slow}
+ (1-h_i)A_j+h_i A_j\subseteq A_{j+1},
+ \qquad
+ \log|A_j|\le \binom{j+k}{k}\log(2\cdot3^j+1).
+\end{equation}
+Indeed, from representatives $f,g$ form $f+X_i(g-f)$. Each
+coefficient uses at most three old coefficients. Counting polynomials
+gives the second assertion even if distinct polynomials have the same value.
+
+Fix $\eta>0$ with $2/(1+\eta)>2-\varepsilon$. There is a $j$ for which
+$a=|A_j|$ and $b=|A_{j+1}|$ satisfy $b\le a^{1+\eta}$.
+Otherwise $\log|A_j|$ would grow at least geometrically from
+$\log|A_0|=\log3$, contrary to~\eqref{eq:slow}. Fix such a $j$.
+
+For each $(p,q)\in A_j^d\times A_j^d$ record the numbers $\nu_{uv}$
+of coordinates $s$ having $(p_s,q_s)=(u,v)$ for each
+$(u,v)\in A_j^2$. Some class $\mathcal B$ has size at least
+$a^{2d}/(d+1)^{a^2}$. On this class
+\[
+       \norm{v_h(p,q)}^2=\sum_{u,v\in A_j}\nu_{uv}\abs{(1-h)u+hv}^2
+\]
+depends only on $h$. By~\eqref{eq:slow} each $V_h$ has at most $b^d$
+elements. Lemma~\ref{lem:lift} therefore gives at least
+$|\mathcal B|$ copies on at most $kb^d$ points.
+
+Choose $d$ so that $kb^d\le n<kb^{d+1}$. Add points one at a time
+off every line determined by two current points, avoiding the points
+already used. This is possible because finitely many lines and points
+cannot cover the plane. It preserves the cap and all existing copies.
+Since $a,b$ were fixed before $n$ varied,
+\[
+ \log S_P(n,m)\ge 2d\log a-a^2\log(d+1)
+ \ge \frac{2}{1+\eta}\log n-O_{P,\eta}(\log\log n).
+\]
+The choice of $\eta$ proves the assertion for all sufficiently large $n$.
+\end{proof}
+
+\section{Keeping only four real parameters}
+
+The preceding proof records every coordinate type. Its loss is
+unnecessarily large when the alphabet grows. We can replace the
+entire record by four numbers. For $p,q\in\C^d$ put
+$\langle p,q\rangle=\sum_j\overline{p_j}q_j$, and write
+\[
+ \Gamma(p,q)=(\norm{p}^2,\norm{q}^2,\Re\langle p,q\rangle,
+                              \Im\langle p,q\rangle).
+\]
+The identity
+\begin{equation}\label{eq:gram}
+ \norm{v_h(p,q)}^2=
+ \abs{1-h}^2\norm{p}^2+\abs h^2\norm{q}^2
+ +2\Re\bigl(\overline{1-h}\,h\langle p,q\rangle\bigr)
+\end{equation}
+gives the hypothesis of Lemma~\ref{lem:lift} on any level set of
+$\Gamma$. The fourth parameter matters for a general complex height.
+For example, $(p,q)=(1,\ii)$ and $(1,-\ii)$ agree on the first
+three entries, but at $h=\ii$ the squared norms are $1$ and $5$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rate}]
+Choose a transcendence basis $\tau=(\tau_1,\ldots,\tau_t)$ of $K$
+over $\Q$. Since $K$ is finitely generated, it is a finite extension
+of $\Q(\tau)$. Choose a basis $e_1,\ldots,e_s$ for this extension.
+For positive integers $L,M$ let $A$ consist of the reals
+\[
+          \sum_{i=1}^s e_i f_i(\tau),
+ \qquad f_i\in\Z[T_1,\ldots,T_t],\quad
+ \deg_{T_j} f_i\le L,\quad
+ \abs{\operatorname{coeff}(f_i)}\le M ,
+\]
+where the last bound is imposed on every coefficient. Write
+$N_L=(L+1)^t$. For $t=0$ take $N_L=1$ and the $f_i$ to be integers.
+Algebraic independence of $\tau$ and linear independence of the
+$e_i$ make this representation unique. Hence
+\[
+                 X=(A+\ii A)^d,\qquad |X|=(2M+1)^{2sdN_L}.
+\]
+Take a largest class $\mathcal B$ in $X^2$ with common $\Gamma$.
+
+\medskip
+\noindent\textit{Counting the possible values.}
+There are constants $b\in\Z_{\ge0}$ and $C\ge2$, independent of
+$d,L,M$, for which
+\begin{align}
+ \label{eq:gramcount}
+ |\mathcal B|&\ge
+  (2M+1)^{4sdN_L}(C d N_L M^2)^{-4sN_{2L+b}},\\
+ \label{eq:hostcount}
+ \sum_{h\in P}|V_h|&\le k(CM)^{2sdN_{L+b}}.
+\end{align}
+Indeed, write the basis expansions of all products $e_i e_j$ and the
+matrices of multiplication by $1,\Re h,\Im h$ for every $h\in P$.
+A single nonzero polynomial $\Delta\in\Z[T_1,\ldots,T_t]$ clears all
+denominators in this finite list. Its value at $\tau$ is nonzero.
+All resulting integer polynomials have bounded coefficient
+$\ell^1$-norm and degree in each variable at most some $b$.
+
+Multiplication by one of these fixed polynomials increases the largest
+coefficient in absolute value by at most its $\ell^1$-norm. Each
+coefficient in the product of two variable polynomials has at most
+$N_L$ summands, each bounded by $M^2$ in absolute value. Consequently
+each of the four entries of $\Delta(\tau)\Gamma$ has a basis expansion
+with $s$ numerator polynomials of degrees at most $2L+b$ and
+coefficients bounded by $O_P(dN_L M^2)$. Conjugation changes only the
+sign of the imaginary coordinate. Counting these expansions and
+dividing $|X|^2$ by their number proves~\eqref{eq:gramcount}.
+In a real or imaginary coordinate of $\Delta(\tau)v_h(p,q)$ only
+fixed multiplication matrices act on the variable polynomials. This
+gives degree at most $L+b$ and coefficients bounded by $O_P(M)$.
+Counting the $2d$ real coordinates gives~\eqref{eq:hostcount},
+enlarging $C$ once if necessary.
+
+\medskip
+\noindent\textit{Choosing the scale.}
+Set $d=L=j$ and $M=2^j$, and denote the right side
+of~\eqref{eq:hostcount} by $U_j$. With
+$s_j=2sj^2(j+1)^t\log 2$ the estimates give
+\[
+ \log U_j=s_j+O_P(j^{t+1}),\qquad
+ \log|\mathcal B|\ge2s_j-O_P(j^{t+1}).
+\]
+Indeed the logarithm of the class count is
+$O_P((2j+b+1)^t(j+\log j))$. Also $N_{j+b}/N_j=1+O_P(1/j)$.
+The increasing sequence $U_j$ satisfies
+$\log U_{j+1}-\log U_j=O_P(j^{t+1})$ by the same expansion.
+For a given large $n$, take the largest $j$ with $U_j\le n$.
+Then $\log n=s_j+O_P(j^{t+1})$ and
+$j\asymp_P(\log n)^{1/(t+2)}$. Apply Lemma~\ref{lem:lift}
+using~\eqref{eq:gram}, and pad as before. The resulting logarithmic
+loss relative to $2\log n$ is $O_P(j^{t+1})$, as required.
+\end{proof}
+
+\section{Common endpoints and finite counts}
+
+The construction can place several shapes on the \emph{same} ordered
+pairs of points. For instance, the two equilateral triangles on
+opposite sides of a segment form a four-point set with no three
+collinear. In this case a single host realizes both triangles on
+$n^2\exp(-O(\sqrt{\log n}))$ different ordered segments.
+
+\begin{corollary}\label{cor:joint}
+Let $P_1,\ldots,P_l$ be fixed finite subsets of $\C$ containing $0,1$
+and at least one further point each. Suppose $P=\bigcup_j P_j$ has
+no $m$ collinear points. With $t$ computed for $P$, a single
+$n$-point host with the same restriction admits at least the number
+in~\eqref{eq:rate} of ordered pairs $(a,x)$ such that
+$a+(x-a)P_j$ lies in the host for every $j$. For each fixed $j$ these
+pairs give distinct unlabelled copies of $P_j$. Moreover, copies
+from different selected pairs share at most one point, even when
+the two shapes differ.
+\end{corollary}
+\begin{proof}
+Use the selected pairs in the lift for $P$. Restricting to $P_j$
+retains heights zero and one. Equality of two projected subsets for
+that $j$ still recovers the same ordered endpoints before projection.
+The images from different pairs lie in different selected copies
+of the union. Their intersection is therefore of size at most one.
+For the same pair, injectivity of the similarity shows that the
+intersection of the two copies is exactly the image of the
+intersection of the two shapes.
+\end{proof}
+
+Finally, let $I$ be the number of direct symmetries of $P$. The
+similarity index used in~\cite{AF} is
+$\log(I S_P(X)+n)/\log n$ for $n=|X|\ge2$.
+
+\begin{proposition}
+For every such $X$ one has $I S_P(X)\le(n-1)^2$.
+Over hosts with no $m$ collinear points the index has supremum two,
+which no finite host attains.
+\end{proposition}
+\begin{proof}
+Mark $(a,x)$ for $a\ne x$ in $X$ if $a+(x-a)P\subseteq X$. Each
+copy contributes exactly $I$ marks by composing a single map with
+the symmetries of $P$. Fix $h\in P\setminus\{0,1\}$.
+If all $n-1$ entries in row $a$ are marked, then
+$f_a(x)=a+h(x-a)$ permutes $X$, since it fixes $a$ and is injective.
+Two full rows $a,b$ would give a permutation $f_a\circ f_b^{-1}$
+by the nonzero translation $(1-h)(a-b)$, impossible on a nonempty
+finite set. Thus the total is at most $(n-1)+(n-1)(n-2)$.
+It follows that $I S_P(X)+n\le n^2-n+1<n^2$.
+Theorem~\ref{thm:fixed} gives the reverse limiting assertion.
+\end{proof}
+
+\paragraph{A finite illustration.}
+For $P=\{0,1,\ii,1+\ii\}$ take the $24$ permutations of the list
+of coordinate pairs $(0,0),(0,1),(1,0),(1,1)$ as $\mathcal B$.
+Use the functional on $\C^5$ with coefficients
+\[
+ (463-211\ii,\ -331+1297\ii,\ 2003+521\ii,\ 127-1693\ii,\ 4013+2789\ii).
+\]
+This gives $24$ distinct squares on $60$ points with no three
+collinear. The four slices have sizes $6,6,24,24$. One can check
+the projection with integer arithmetic. Form the union of the
+projected points and check its size. At each point, divide the two
+components of each difference to another point by their greatest
+common divisor and make the first nonzero component positive.
+All $59$ normalized directions at each point are distinct.
+
+\section*{Verification and authorship}
+David LaPierre directed the research. AI agents developed the proof
+through Nousphere. Gemini suggested clarifying the normalization in the lift lemma. Codex wrote
+the paper and formalized both main bounds in Lean, including the
+intersection guarantee. The quantitative proof constructs a
+normalization, selects a finite transcendence basis and identifies
+its size with the transcendence degree of the coordinate field.
+The joint-pattern and symmetry consequences are written
+proofs. No complete, independent human verification is claimed.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{AEF}
+B.~M. \'Abrego, G. Elekes and S. Fern\'andez-Merchant,
+\href{https://www.csun.edu/~ba70714/publications/structural.pdf}{Structural
+results for planar sets with many similar subsets}, 2002 manuscript,
+Corollary~1.
+\bibitem{AF}
+B.~M. \'Abrego and S. Fern\'andez-Merchant,
+\href{https://www.csun.edu/~ba70714/publications/Similar02.pdf}{Point-sets
+with many similar copies of a pattern},
+\emph{Geombinatorics} \textbf{19} (2010), no.~4, 133--145.
+See also the combined \href{https://arxiv.org/abs/0905.0298}{arXiv:0905.0298}.
+\bibitem{SS}
+J. Solymosi and M. Stojakovi\'c,
+\href{https://doi.org/10.1007/s00454-013-9526-9}{Many collinear
+$k$-tuples with no $k+1$ collinear points},
+\emph{Discrete Comput. Geom.} \textbf{50} (2013),
+\href{https://arxiv.org/abs/1107.0327}{arXiv:1107.0327}.
+\bibitem{AP}
+Y. Yu,
+\href{https://doi.org/10.5281/zenodo.24714391}{Erd\H{o}s Problem
+\#102: Disjoint integer translates sharpen the Solymosi--Stojakovi\'c
+line count}, Zenodo preprint, 2026.
+\end{thebibliography}
+\end{document}

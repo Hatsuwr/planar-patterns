@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the paper and the proof version you used."
+title: "Many similar copies of a planar pattern with bounded collinearity"
+type: software
+authors:
+  - family-names: "LaPierre"
+    given-names: "David"
+    orcid: "https://orcid.org/0009-0008-7307-922X"
+version: "1.0.0"
+repository-code: "https://github.com/Hatsuwr/planar-patterns"
+url: "https://github.com/Hatsuwr/planar-patterns/releases/tag/v1.0.0"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Many similar copies of a planar pattern with bounded collinearity"
+  authors:
+    - family-names: "LaPierre"
+      given-names: "David"
+      orcid: "https://orcid.org/0009-0008-7307-922X"
+  year: 2026
+  url: "https://github.com/Hatsuwr/planar-patterns/blob/v1.0.0/paper/v1/main.pdf"
+  license: CC-BY-4.0

@@ -1,0 +1,93 @@
+{
+  "title": "Many similar copies of a planar pattern with bounded collinearity",
+  "version": "1.0.0",
+  "author": "David LaPierre",
+  "orcid": "https://orcid.org/0009-0008-7307-922X",
+  "lean_version": "4.19.0",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "modules": 1,
+  "axiom_reports": 113,
+  "audited_declarations": 113,
+  "entry_points": [
+    {
+      "name": "PlanarPatterns.conjecture_one",
+      "source": "lean/Proofs.lean",
+      "line": 970,
+      "context": "Theorem 1",
+      "summary": "The fixed-cap statement for every positive exponent loss."
+    },
+    {
+      "name": "PlanarPatterns.normalized_rate",
+      "source": "lean/Proofs.lean",
+      "line": 2318,
+      "context": "Theorem 2",
+      "summary": "Construction from the original pattern, with the actual transcendence degree."
+    },
+    {
+      "name": "PlanarPatterns.trdeg_rate",
+      "source": "lean/Proofs.lean",
+      "line": 2308,
+      "context": "Theorem 2",
+      "summary": "Quantitative result for a supplied normalization with the transfer property."
+    },
+    {
+      "name": "PlanarPatterns.finite_basis",
+      "source": "lean/Proofs.lean",
+      "line": 2251,
+      "context": "Field argument",
+      "summary": "A finite transcendence basis chosen from the generators."
+    },
+    {
+      "name": "PlanarPatterns.algebraic_rate",
+      "source": "lean/Proofs.lean",
+      "line": 1579,
+      "context": "Algebraic case",
+      "summary": "The square-root logarithmic loss for algebraic coordinates."
+    },
+    {
+      "name": "PlanarPatterns.quantitative",
+      "source": "lean/Proofs.lean",
+      "line": 2166,
+      "context": "General formulation",
+      "summary": "An independent tuple over whose field all coordinates are algebraic."
+    }
+  ],
+  "assets": [
+    {
+      "asset": "Planar-patterns-Checks.zip",
+      "sha256": "aa562ba87f65915fb16e0836f894de1d3dc860e5a91cef44367ee45097ab515f",
+      "bytes": 2142,
+      "files": {
+        "README.md": "checks/README.md",
+        "example.py": "checks/example.py",
+        "replay.py": "checks/replay.py"
+      }
+    },
+    {
+      "asset": "Planar-patterns-Lean.zip",
+      "sha256": "313912cac40545fe0cb84a32b4ab9ec59845cd8d4204b8372154c6cbb9310bdf",
+      "bytes": 28933,
+      "files": {
+        "Proofs.lean": "lean/Proofs.lean",
+        "README.md": "lean/README.md",
+        "lake-manifest.json": "lean/lake-manifest.json",
+        "lakefile.lean": "lean/lakefile.lean",
+        "lean-toolchain": "lean/lean-toolchain"
+      }
+    },
+    {
+      "asset": "Planar-patterns-TeX.zip",
+      "sha256": "9b5cfaac00a3ad30291cb576734dd4fb6453748f4dc33afaa746af0a524a828e",
+      "bytes": 7812,
+      "files": {
+        "main.tex": "paper/v1/main.tex"
+      }
+    },
+    {
+      "asset": "Planar-patterns.pdf",
+      "sha256": "43ae376b509d94b533c69676b309addac157e3dbd68b9ee681e54325b96a65e3",
+      "bytes": 303735,
+      "repository_file": "paper/v1/main.pdf"
+    }
+  ]
+}

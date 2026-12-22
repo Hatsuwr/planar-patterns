@@ -1,0 +1,19 @@
+Local verification from the extracted archive
+Python 3.12.16 with -I -B -S, assertions enabled
+SHA-256 Planar-patterns-Checks.zip aa562ba87f65915fb16e0836f894de1d3dc860e5a91cef44367ee45097ab515f
+SHA-256 main.tex 333f97e7ca30df21ed15b08e7e756ee0b046ddf79959a0e3a508042097b0d342
+
+17584a56e800a377e6a10c8532c2cc07570e5cc854aab5b2586b1472422f579a  README.md
+b7a7186c1e274ce4ebd3e42e058ac74c25a9c1f7fed7abf7062bee57f2e6fa93  example.py
+cf0d1d02542e26448773aa616b4ef316b6e73ce4f5a5354d1232da8d1a5a310f  replay.py
+
+example.py
+square slice sizes [6, 6, 24, 24]
+square all selected pairs of copies share at most one point
+square total squares by exhaustive side enumeration 24
+square host size 60 distinct constructed copies 24 most points on a line 2
+progression slice sizes [6, 6, 24, 24]
+progression all selected pairs of copies share at most one point
+progression host size 60 distinct constructed copies 24 most points on a line 4
+
+Exit status 0
